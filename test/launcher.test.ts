@@ -57,7 +57,10 @@ describe("launcher", () => {
     install(project, { typescript: TS7_SPEC });
     const r = await runSession(project);
     t.diagnostic(r.launcherLog);
-    assert.match(r.launcherLog, /project TypeScript 7\.\S+ at .*\/tsc --lsp --stdio \(diagnostics bridged\)/);
+    assert.match(
+      r.launcherLog,
+      /project TypeScript 7\.\S+ at .* -> .*\/node_modules\/typescript\/.* --lsp --stdio \(diagnostics bridged\)/,
+    );
     assertWorks(r);
     // Exit status is not asserted: tsc 7.0 exits 1 ("context canceled") after a clean shutdown.
   });
