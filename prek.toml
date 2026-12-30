@@ -1,5 +1,5 @@
 # Commit-time gate; CI runs the same hooks with `prek run --all-files`.
-# The checks themselves live in package.json (`pnpm check`) and mise.toml (jactionlint).
+# The checks themselves live in package.json (`pnpm check`) and mise.toml (arbitre).
 
 # pnpm owns its lockfile.
 exclude = "^pnpm-lock\\.yaml$"
@@ -30,9 +30,9 @@ pass_filenames = false
 always_run = true
 
 [[repos.hooks]]
-id = "jactionlint"
-name = "jactionlint"
+id = "arbitre"
+name = "arbitre"
 language = "system"
-entry = "jactionlint"
+entry = "arbitre"
 files = "^\\.github/workflows/"
 pass_filenames = false
