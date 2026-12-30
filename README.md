@@ -44,7 +44,7 @@ project, or installed globally).
 ## Development
 
 The sources use only erasable TypeScript syntax (`erasableSyntaxOnly`, `verbatimModuleSyntax`), so Node runs them as
-written; `tsc` only type-checks. npm tools are pinned by `pnpm-lock.yaml`; the non-npm tools (prek, jactionlint,
+written; `tsc` only type-checks. npm tools are pinned by `pnpm-lock.yaml`; the non-npm tools (prek, arbitre,
 shellcheck) by `mise.toml`.
 
 ```sh
@@ -55,7 +55,7 @@ pnpm fmt     # oxfmt
 pnpm test    # end-to-end launcher tests (installs fixtures from the registry)
 ```
 
-`prek.toml` runs prek's builtin whitespace fixers, `pnpm check`, and jactionlint; CI runs the same hooks with
+`prek.toml` runs prek's builtin whitespace fixers, `pnpm check`, and arbitre; CI runs the same hooks with
 `prek run --all-files`.
 
 `test/launcher.test.ts` copies `test/fixture` into a temp directory (its path contains a space), installs the
